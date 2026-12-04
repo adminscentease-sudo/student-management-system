@@ -94,16 +94,16 @@
                     <label for="course">Course</label>
                     <select id="course" name="course" required>
                         <option value="" disabled selected>Select Course</option>
-<option value="BSIT">BSIT</option>
-<option value="BSCS">BSCS</option>
-<option value="BSIS">BSIS</option>
-<option value="BSA">BSA</option>
-<option value="BSECE">BSECE</option>
-<option value="BECEd">BECEd</option>
-<option value="BSEntrep">BSEntrep</option>
-<option value="BSMA">BSMA</option>
-<option value="BSIE">BSIE</option>
-<option value="BSCpe">BSCpe</option>
+                        <option value="BSIT">BSIT</option>
+                        <option value="BSCS">BSCS</option>
+                        <option value="BSIS">BSIS</option>
+                        <option value="BSA">BSA</option>
+                        <option value="BSECE">BSECE</option>
+                        <option value="BECEd">BECEd</option>
+                        <option value="BSEntrep">BSEntrep</option>
+                        <option value="BSMA">BSMA</option>
+                        <option value="BSIE">BSIE</option>
+                        <option value="BSCpe">BSCpe</option>
                     </select>
                 </div>
 
@@ -120,6 +120,15 @@
 
                         <input type="text" id="section" name="section" maxlength="7" pattern="([1-4][A-Za-z]|[A-Za-z]{2,4}-[1-4][A-Za-z])" title="Use a format such as 1A or SBIT-1A; the year must match the selected year" placeholder="Enter Section (e.g., 1A / SBIT-1A)" required>
                     </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="academic-standing">Academic Standing</label>
+                    <select id="academic-standing" name="academic_standing" required>
+                        <option value="" disabled selected>Select Academic Standing</option>
+                        <option value="Regular">Regular</option>
+                        <option value="Irregular">Irregular</option>
+                    </select>
                 </div>
 
                 <div class="form-actions">
@@ -139,11 +148,3 @@
 
 </body>
 </html>
-
-
-
-
-
-
-
-
