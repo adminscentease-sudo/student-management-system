@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Account &amp; Security - Student Information System</title>
+    <link rel="stylesheet" href="System.css">
+</head>
+<body>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+        <div class="school-logo">
+            <img src="Pictures/QCU_Logo_2019.webp" alt="QCU Logo">
+        </div>
+
+        <h2>Student Information
+            <span>System</span>
+        </h2>
+
+        <ul>
+            <li><a href="Board.html">Dashboard</a></li>
+            <li><a href="Add.html">Add New Student</a></li>
+            <li><a href="Manage.html">Manage Student</a></li>
+            <li><a href="Report.html">Reports</a></li>
+            <li><a href="Improvement.html">Improvements &amp; UX</a></li>
+            <li class="active"><a href="Admin.html">Admin &amp; Security</a></li>
+        </ul>
+
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main">
+        <div class="header">
+            <h1>QUEZON CITY UNIVERSITY</h1>
+            <p>Admin Account &amp; Security</p>
+        </div>
+
+        <div class="admin-grid">
+            <!-- ADMIN LOGIN SECTION -->
+            <div class="section">
+                <h2>Admin Login</h2>
+                <form id="adminLoginForm" class="admin-form">
+                    <div class="form-group">
+                        <label for="adminUsername">Admin Email</label>
+                        <input type="email" id="adminUsername" name="adminUsername" placeholder="Enter Admin Email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="adminPassword">Password</label>
+                        <input type="password" id="adminPassword" name="adminPassword" placeholder="Enter Password" required>
+                    </div>
+
+                    <button type="submit" class="btn-apply">Login</button>
+                    <p id="loginMessage" class="auth-message"></p>
+                </form>
+            </div>
+
+            <!-- ADMIN INFORMATION SECTION -->
+            <div class="section">
+                <h2>Admin Information</h2>
+                <div class="admin-info-card">
+                    <p><strong>Admin Email:</strong> <span id="infoUsername">—</span></p>
+                    <p><strong>Access Level:</strong> <span id="infoAccessLevel">System Administrator</span></p>
+                    <p><strong>Status:</strong> <span id="infoStatus" class="status-badge status-inactive">Logged Out</span></p>
+
+                    <button type="button" id="adminLogoutBtn" class="btn-delete btn-logout">Logout</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECURITY FEATURES SECTION -->
+        <div class="section">
+            <h2>Security Features</h2>
+            <div class="feature-box">
+                <ul class="feature-list">
+                    <li>Password-Protected Access to the System</li>
+                    <li>Only Authorized Administrators Can Login</li>
+                    <li>Restrict Student Record Management to Authorized Admin</li>
+                    <li>Restrict Add Student Function</li>
+                    <li>Restrict Edit Student Function</li>
+                    <li>Restrict Delete Student Function</li>
+                    <li>Restrict Access to Student Reports</li>
+                    <li>Session-Based Admin Authentication</li>
+                    <li>Automatic Logout When Session Ends</li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="JS/Common.js"></script>
+    <script src="JS/Admin.js"></script>
+
+</body>
+</html>
+```
+
+
+

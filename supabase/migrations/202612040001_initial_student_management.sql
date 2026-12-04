@@ -1,6 +1,5 @@
 -- QCU Student Information System initial backend schema
 create extension if not exists pgcrypto;
-
 create table if not exists public.student_records (
  student_id text primary key,
  full_name text not null check(length(trim(full_name)) between 2 and 160),
@@ -24,7 +23,6 @@ create table if not exists public.student_records (
 create unique index if not exists student_records_student_id_ci on public.student_records(lower(student_id));
 create index if not exists student_records_name_idx on public.student_records(lower(full_name));
 create index if not exists student_records_filters_idx on public.student_records(campus,course,year_level,academic_standing);
-
 create table if not exists public.student_audit_log (
  id bigint generated always as identity primary key,
  student_id text not null,
@@ -34,42 +32,26 @@ create table if not exists public.student_audit_log (
  changed_at timestamptz not null default now()
 );
 create index if not exists student_audit_log_changed_at_idx on public.student_audit_log(changed_at desc);
-
 create or replace function public.is_sis_admin()
 returns boolean language sql stable security invoker set search_path=''
 as $$ select coalesce((auth.jwt()->'app_metadata'->>'role')='admin',false); $$;
-
 create or replace function public.set_student_record_metadata()
 returns trigger language plpgsql security definer set search_path=''
-as $$
-begin
- if tg_op='INSERT' then
-  new.created_by:=auth.uid(); new.updated_by:=auth.uid(); new.created_at:=now(); new.updated_at:=now();
- else
-  new.created_by:=old.created_by; new.created_at:=old.created_at; new.updated_by:=auth.uid(); new.updated_at:=now();
- end if;
- return new;
-end; $$;
+as $$ begin
+ if tg_op='INSERT' then new.created_by:=auth.uid(); new.updated_by:=auth.uid(); new.created_at:=now(); new.updated_at:=now();
+ else new.created_by:=old.created_by; new.created_at:=old.created_at; new.updated_by:=auth.uid(); new.updated_at:=now(); end if;
+ return new; end; $$;
 drop trigger if exists student_records_metadata on public.student_records;
-create trigger student_records_metadata before insert or update on public.student_records
-for each row execute function public.set_student_record_metadata();
-
+create trigger student_records_metadata before insert or update on public.student_records for each row execute function public.set_student_record_metadata();
 create or replace function public.log_student_record_change()
 returns trigger language plpgsql security definer set search_path=''
-as $$
-begin
- if tg_op='DELETE' then
-  insert into public.student_audit_log(student_id,student_name,action,changed_by) values(old.student_id,old.full_name,'DELETE',auth.uid()); return old;
- elsif tg_op='UPDATE' then
-  insert into public.student_audit_log(student_id,student_name,action,changed_by) values(new.student_id,new.full_name,'UPDATE',auth.uid()); return new;
- else
-  insert into public.student_audit_log(student_id,student_name,action,changed_by) values(new.student_id,new.full_name,'INSERT',auth.uid()); return new;
- end if;
+as $$ begin
+ if tg_op='DELETE' then insert into public.student_audit_log(student_id,student_name,action,changed_by) values(old.student_id,old.full_name,'DELETE',auth.uid()); return old;
+ elsif tg_op='UPDATE' then insert into public.student_audit_log(student_id,student_name,action,changed_by) values(new.student_id,new.full_name,'UPDATE',auth.uid()); return new;
+ else insert into public.student_audit_log(student_id,student_name,action,changed_by) values(new.student_id,new.full_name,'INSERT',auth.uid()); return new; end if;
 end; $$;
 drop trigger if exists student_records_audit on public.student_records;
-create trigger student_records_audit after insert or update or delete on public.student_records
-for each row execute function public.log_student_record_change();
-
+create trigger student_records_audit after insert or update or delete on public.student_records for each row execute function public.log_student_record_change();
 alter table public.student_records enable row level security;
 alter table public.student_audit_log enable row level security;
 drop policy if exists "Admins can read student records" on public.student_records;

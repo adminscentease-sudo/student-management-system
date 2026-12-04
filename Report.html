@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reports - QCU SIS</title><link rel="stylesheet" href="System.css"></head><body>
+<aside class="sidebar" aria-label="Primary Navigation"><div class="school-logo"><img src="Pictures/QCU_Logo_2019.webp" alt="Quezon City University Logo"></div>
+<h2>Student Information <span>System</span></h2><nav><ul>
+<li><a href="Board.html">Dashboard</a></li><li><a href="Add.html">Add New Student</a></li><li><a href="Manage.html">Manage Student</a></li>
+<li class="active"><a href="Report.html" aria-current="page">Reports</a></li><li><a href="Improvement.html">Improvements &amp; UX</a></li><li><a href="Admin.html">Admin &amp; Security</a></li>
+</ul></nav></aside>
+<main class="main"><header class="header"><h1>QUEZON CITY UNIVERSITY</h1><p>Student Reports</p></header>
+<section class="section no-print"><h2>Filter Student Records</h2><div class="filters-grid">
+<div class="form-group"><label for="reportCampus">Campus</label><select id="reportCampus"><option value="">All Campuses</option><option>San Bartolome</option><option>San Francisco</option><option>Batasan</option></select></div>
+<div class="form-group"><label for="reportCourse">Course</label><select id="reportCourse"><option value="">All Courses</option><option>BSIT</option><option>BSCS</option><option>BSIS</option><option>BSA</option><option>BSECE</option><option>BECEd</option><option>BSEntrep</option><option>BSMA</option><option>BSIE</option><option>BSCpe</option></select></div>
+<div class="form-group"><label for="reportStanding">Academic Standing</label><select id="reportStanding"><option value="">All Standings</option><option>Regular</option><option>Irregular</option></select></div>
+<div class="form-group"><label for="reportYearSection">Year &amp; Section</label><input id="reportYearSection" placeholder="e.g. 2nd Year SBIT-2A"></div></div>
+<div class="report-actions"><button id="applyReportFiltersBtn" type="button" class="btn-apply">Apply Filters</button>
+<button id="resetReportFiltersBtn" type="button" class="btn-reset">Reset Filters</button><button id="exportReportCsvBtn" type="button" class="btn-export">Export CSV</button><button id="printReportBtn" type="button" class="btn-print">Print Student List</button></div></section>
+<section class="section"><div class="report-header"><h2>Student Records Report</h2><p id="activeFilterSummary" class="section-subtitle no-print">Showing all records</p><p class="print-only">Generated on: <span id="reportDate"></span></p></div>
+<div class="table-responsive"><table><thead><tr><th>Student ID</th><th>Full Name</th><th>Campus</th><th>Course</th><th>Year &amp; Section</th><th>Academic Standing</th></tr></thead><tbody id="reportTableBody"></tbody></table></div>
+<div class="report-footer"><strong>Total Records: <span id="totalReportRecords">0</span></strong></div></section></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="JS/Common.js"></script><script src="JS/Report.js"></script></body></html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Students - QCU SIS</title><link rel="stylesheet" href="System.css">
+</head>
+<body>
+  <aside class="sidebar" aria-label="Primary Navigation">
+    <div class="school-logo"><img src="Pictures/QCU_Logo_2019.webp" alt="Quezon City University Logo"></div>
+    <h2>Student Information <span>System</span></h2>
+    <nav><ul>
+      <li><a href="Board.html">Dashboard</a></li><li><a href="Add.html">Add New Student</a></li>
+      <li class="active"><a href="Manage.html" aria-current="page">Manage Student</a></li>
+      <li><a href="Report.html">Reports</a></li><li><a href="Improvement.html">Improvements &amp; UX</a></li>
+      <li><a href="Admin.html">Admin &amp; Security</a></li>
+    </ul></nav>
+  </aside>
+  <main class="main">
+    <header class="header"><h1>QUEZON CITY UNIVERSITY</h1><p>Manage Student Records</p></header>
+    <section class="section">
+      <div class="section-top"><h2>Student Records</h2><a href="Add.html" class="btn-save">+ Add Student</a></div>
+      <div class="filters-grid">
+        <div class="form-group"><label for="keywordInput">Search Student ID or Name</label><input type="search" id="keywordInput" placeholder="Enter ID or name"></div>
+        <div class="form-group"><label for="standingFilter">Academic Standing</label><select id="standingFilter"><option value="">All Standings</option><option>Regular</option><option>Irregular</option></select></div>
+        <div class="form-group"><label for="campusFilter">Campus</label><select id="campusFilter"><option value="">All Campuses</option><option>San Bartolome</option><option>San Francisco</option><option>Batasan</option></select></div>
+        <div class="form-group"><label for="courseFilter">Course</label><select id="courseFilter"><option value="">All Courses</option><option>BSIT</option><option>BSCS</option><option>BSIS</option><option>BSA</option><option>BSECE</option><option>BECEd</option><option>BSEntrep</option><option>BSMA</option><option>BSIE</option><option>BSCpe</option></select></div>
+        <div class="form-group"><label for="yearSectionFilter">Year &amp; Section</label><input id="yearSectionFilter" type="search" placeholder="e.g. 2nd Year SBIT-2A"></div>
+      </div>
+      <div class="table-controls">
+        <div class="record-buttons"><label for="pageSize">Records per page</label>
+          <select id="pageSize"><option value="10">10</option><option value="25">25</option><option value="50">50</option><option value="100">100</option></select>
+          <button type="button" id="clearFiltersBtn" class="btn-reset">Reset Filters</button>
+        </div>
+      </div>
+      <div class="table-responsive"><table><thead><tr>
+        <th>Student ID</th><th>Name</th><th>Address</th><th>Contact</th><th>Age</th><th>Course</th><th>Actions</th>
+      </tr></thead><tbody id="studentRows"></tbody></table></div>
+      <div class="pagination"><button type="button" id="prevBtn">Previous</button><span id="pageIndicator">Page 1 of 1</span><button type="button" id="nextBtn">Next</button></div>
+    </section>
+  </main>
+  <div id="detailsModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="detailsTitle" aria-hidden="true">
+    <div class="modal-content"><h3 id="detailsTitle">Student Profile</h3><div class="modal-details">
+      <p><strong>Student ID:</strong> <span id="dId">—</span></p><p><strong>Full Name:</strong> <span id="dName">—</span></p>
+      <p><strong>Age:</strong> <span id="dAge">—</span></p><p><strong>Sex:</strong> <span id="dSex">—</span></p>
+      <p><strong>Address:</strong> <span id="dAddress">—</span></p><p><strong>Contact:</strong> <span id="dContact">—</span></p>
+      <p><strong>Campus:</strong> <span id="dCampus">—</span></p><p><strong>Course:</strong> <span id="dCourse">—</span></p>
+      <p><strong>Year &amp; Section:</strong> <span id="dYearSection">—</span></p>
+      <p><strong>Academic Standing:</strong> <span id="dStanding">—</span></p>
+    </div><button type="button" id="closeDetailsBtn" class="btn-close">Close</button></div>
+  </div>
+  <div id="updateModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="updateTitle" aria-hidden="true">
+    <div class="modal-content"><h3 id="updateTitle">Edit Student</h3>
+      <form id="updateForm" novalidate>
+        <div class="form-group"><label for="uId">Student ID</label><input id="uId" maxlength="7" pattern="[0-9]{2}-[0-9]{4}" placeholder="25-0000" required></div>
+        <div class="form-group"><label for="uName">Full Name</label><input id="uName" required></div>
+        <div class="form-group"><label for="uAge">Age (16–130)</label><input id="uAge" type="number" min="16" max="130" step="1" required></div>
+        <div class="form-group"><label for="uSex">Sex</label><select id="uSex" required><option value="">Select Sex</option><option>Male</option><option>Female</option><option>Intersex</option><option>Prefer not to say</option></select></div>
+        <div class="form-group"><label for="uAddress">Address</label><input id="uAddress" required></div>
+        <div class="form-group"><label for="uContact">Philippine Mobile Number</label><input id="uContact" type="tel" maxlength="11" minlength="11" pattern="09[0-9]{9}" placeholder="09123456789" title="Enter exactly 11 digits beginning with 09" required></div>
+        <div class="form-group"><label for="uCampus">Campus</label><select id="uCampus" required><option value="">Select Campus</option><option>San Bartolome</option><option>San Francisco</option><option>Batasan</option></select></div>
+        <div class="form-group"><label for="uCourse">Course</label><select id="uCourse" required><option value="">Select Course</option><option>BSIT</option><option>BSCS</option><option>BSIS</option><option>BSA</option><option>BSECE</option><option>BECEd</option><option>BSEntrep</option><option>BSMA</option><option>BSIE</option><option>BSCpe</option></select></div>
+        <div class="form-group"><label for="uYearLevel">Year Level</label><select id="uYearLevel" required><option value="">Select Year</option><option>1st Year</option><option>2nd Year</option><option>3rd Year</option><option>4th Year</option></select></div>
+        <div class="form-group"><label for="uSection">Section</label><input id="uSection" maxlength="7" pattern="([1-4][A-Za-z]|[A-Za-z]{2,4}-[1-4][A-Za-z])" placeholder="e.g. 1A / SBIT-1A" required></div>
+        <div class="form-group"><label for="uStanding">Academic Standing</label><select id="uStanding" required><option>Regular</option><option>Irregular</option></select></div>
+        <div class="form-actions"><button type="submit" class="btn-apply">Save Changes</button><button type="button" id="cancelUpdateBtn" class="btn-secondary">Cancel</button></div>
+      </form>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="JS/Common.js"></script><script src="JS/Manage.js"></script>
+</body></html>

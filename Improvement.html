@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Improvements &amp; UX - Student Information System</title>
+    <link rel="stylesheet" href="System.css">
+</head>
+<body>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+        <div class="school-logo">
+            <img src="Pictures/QCU_Logo_2019.webp" alt="QCU Logo">
+        </div>
+
+        <h2>Student Information
+            <span>System</span>
+        </h2>
+
+        <ul>
+            <li><a href="Board.html">Dashboard</a></li>
+            <li><a href="Add.html">Add New Student</a></li>
+            <li><a href="Manage.html">Manage Student</a></li>
+            <li><a href="Report.html">Reports</a></li>
+            <li class="active"><a href="Improvement.html">Improvements &amp; UX</a></li>
+            <li><a href="Admin.html">Admin &amp; Security</a></li>
+        </ul>
+
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main">
+        <div class="header">
+            <h1>QUEZON CITY UNIVERSITY</h1>
+            <p>System Improvements &amp; User Experience</p>
+        </div>
+
+        <br>
+
+        <!-- SYSTEM FEATURES SECTION -->
+        <div class="section">
+            <h2>System Features</h2>
+            <p class="section-subtitle">Enhancements implemented across the Student Information System for faster data management and clearer feedback.</p>
+
+            <br>
+            
+            <div class="features-grid">
+                <div class="feature-box">
+                    <h3>Dashboard &amp; Tracking</h3>
+                    <ul class="feature-list">
+                        <li>Automatic Dashboard Updates</li>
+                        <li>Recently Updated Student Tracking</li>
+                    </ul>
+                </div>
+
+                <br>
+
+                <div class="feature-box">
+                    <h3>Search &amp; Combined Filters</h3>
+                    <ul class="feature-list">
+                        <li>Search by Student ID or Student Name</li>
+                        <li>Combined Filters:
+                            <ul class="sub-list">
+                                <li>Campus + Course</li>
+                                <li>Campus + Year &amp; Section</li>
+                                <li>Course + Year &amp; Section</li>
+                                <li>Campus + Course + Year &amp; Section</li>
+                            </ul>
+                        </li>
+                        <li>Reset Filters</li>
+                    </ul>
+                </div>
+
+                <br>
+
+                <div class="feature-box">
+                    <h3>Data Integrity &amp; Validation</h3>
+                    <ul class="feature-list">
+                        <li>Duplicate Student ID Prevention</li>
+                        <li>Delete Confirmation Before Removing Records</li>
+                        <li>Input Validation for Required Fields</li>
+                        <li>Contact Number Validation</li>
+                    </ul>
+                </div>
+
+                <br>
+
+                <div class="feature-box">
+                    <h3>Export, Print &amp; Pagination</h3>
+                    <ul class="feature-list">
+                        <li>CSV Export (Excel Compatible)</li>
+                        <li>Clean Print Layout</li>
+                        <li>Pagination:
+                            <ul class="sub-list">
+                                <li>10 Records Per Page</li>
+                                <li>25 Records Per Page</li>
+                                <li>50 Records Per Page</li>
+                                <li>100 Records Per Page</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <br>
+
+        <!-- RECENTLY UPDATED STUDENTS SECTION -->
+        <div class="section">
+            <h2>Recently Updated Students</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Student ID</th>
+                        <th>Student Name</th>
+                        <th>Last Updated</th>
+                    </tr>
+                </thead>
+                <tbody id="recentUpdatedBody">
+                    <tr><td colspan="3" style="text-align:center;">No recently updated students yet.</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <br>
+
+        <!-- EMPTY-STATE MESSAGES SECTION -->
+        <div class="section">
+            <h2>Empty-State Messages</h2>
+            <div class="empty-messages-list">
+                <div class="empty-msg-card">
+                    <span class="empty-badge">Filtered / No Match</span>
+                    <p>No student records found.</p>
+                </div>
+                <div class="empty-msg-card">
+                    <span class="empty-badge">Search</span>
+                    <p>No students match your search.</p>
+                </div>
+                <div class="empty-msg-card">
+                    <span class="empty-badge">Initial / Empty Database</span>
+                    <p>No student records available yet. Add your first student to get started.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="JS/Common.js"></script>
+    <script src="JS/Improvement.js"></script>
+
+</body>
+</html>
+
+

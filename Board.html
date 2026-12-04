@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Main Menu - Student Information System</title>
+    <link rel="stylesheet" href="System.css">
+</head>
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" aria-label="Primary Navigation">
+
+        <div class="school-logo">
+            <img src="Pictures/QCU_Logo_2019.webp" alt="QCU Logo">
+        </div>
+
+        <h2>Student Information
+            <span>System</span>
+        </h2>
+
+        <nav>
+            <ul>
+                <li class="active"><a href="Board.html" aria-current="page">Dashboard</a></li>
+                <li><a href="Add.html">Add New Student</a></li>
+                <li><a href="Manage.html">Manage Student</a></li>
+                <li><a href="Report.html">Reports</a></li>
+                <li><a href="Improvement.html">Improvements &amp; UX</a></li>
+                <li><a href="Admin.html">Admin &amp; Security</a></li>
+            </ul>
+        </nav>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <!-- DASHBOARD -->
+        <div id="dashboard" class="page">
+
+            <div class="header">
+                <h1>QUEZON CITY UNIVERSITY</h1>
+                <p>Admin Dashboard</p>
+            </div>
+
+            <img src="Pictures/QCU.webp" class="banner" alt="School Building">
+
+            <div class="cards">
+                <div class="card">
+                    <h2>Total Students</h2>
+                    <p id="dashTotalStudents" aria-live="polite">0</p>
+                </div>
+
+                <div class="card">
+                    <h2>Male Students</h2>
+                    <p id="dashMaleStudents" aria-live="polite">0</p>
+                </div>
+
+                <div class="card">
+                    <h2>Female Students</h2>
+                    <p id="dashFemaleStudents" aria-live="polite">0</p>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Recently Added Students</h2>
+                <br>
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Student ID</th>
+                            <th scope="col">Name</th>
+                            <th scope="col">Course</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recentAddedBody">
+                        <tr>
+                            <td colspan="3" style="text-align:center; padding:16px; color:#64748b;">No recently added students yet.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="section">
+                <h2>Recently Updated Students</h2>
+                <br>
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Student ID</th>
+                            <th scope="col">Name</th>
+                            <th scope="col">Date Updated</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recentUpdatedBody">
+                        <tr>
+                            <td colspan="3" style="text-align:center; padding:16px; color:#64748b;">No recently updated students yet.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+
+        <!-- ADD STUDENT -->
+        <div id="addStudent" class="page" style="display:none;">
+
+            <div class="header">
+                <h1>Add New Student</h1>
+                <p>Register a new student</p>
+            </div>
+
+            <div class="section">
+                <h2>Student Information</h2>
+                <br>
+
+                <form id="studentForm">
+                    <label for="studentID">Student ID</label>
+                    <input type="text" id="studentID" required>
+
+                    <label for="studentName">Full Name</label>
+                    <input type="text" id="studentName" required>
+
+                    <label for="studentSex">Sex</label>
+                    <select id="studentSex" required>
+                        <option value="">Select Sex</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Intersex">Intersex</option>
+                        <option value="Prefer not to say">Prefer not to say</option>
+                    </select>
+
+                    <label for="studentCourse">Course</label>
+                    <select id="studentCourse" required>
+                        <option value="">Select Course</option>
+                        <option value="BSIT">BSIT</option>
+                        <option value="BSCS">BSCS</option>
+                        <option value="BSIS">BSIS</option>
+                        <option value="BSA">BSA</option>
+                        <option value="BSECE">BSECE</option>
+                        <option value="BECEd">BECEd</option>
+                        <option value="BSEntrep">BSEntrep</option>
+                        <option value="BSMA">BSMA</option>
+                        <option value="BSIE">BSIE</option>
+                        <option value="BSCpe">BSCpe</option>
+                        
+                    </select>
+
+                    <button type="submit">Save Student</button>
+                </form>
+            </div>
+
+        </div>
+
+        <!-- MANAGE STUDENTS -->
+        <div id="manageStudents" class="page" style="display:none;">
+
+            <div class="header">
+                <h1>Manage Students</h1>
+                <p>View and manage student records</p>
+            </div>
+
+            <div class="section">
+                <h2>Student Records</h2>
+                <br>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Student ID</th>
+                            <th scope="col">Name</th>
+                            <th scope="col">Sex</th>
+                            <th scope="col">Course</th>
+                            <th scope="col">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="manageStudentTable">
+                        <tr>
+                            <td colspan="5" style="text-align:center; padding:16px; color:#64748b;">No student records available yet.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+
+        <!-- COURSES -->
+        <div id="courses" class="page" style="display:none;">
+
+            <div class="header">
+                <h1>Courses</h1>
+                <p>Available Academic Programs</p>
+            </div>
+
+            <div class="section">
+                <h2>Course List</h2>
+                <br>
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Course Code</th>
+                            <th scope="col">Course Name</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>BSIT</td>
+                            <td>Bachelor of Science in Information Technology</td>
+                        </tr>
+                        <tr>
+                            <td>BSCS</td>
+                            <td>Bachelor of Science in Computer Science</td>
+                        </tr>
+                        <tr>
+                            <td>BSIS</td>
+                            <td>Bachelor of Science in Information System</td>
+                        </tr>
+                        <tr><td>BSA</td><td>Bachelor of Science in Accountancy</td></tr>
+                        <tr><td>BSECE</td><td>Bachelor of Science in Electronics Engineering</td></tr>
+                        <tr><td>BECEd</td><td>Bachelor of Early Childhood Education</td></tr>
+                        <tr><td>BSEntrep</td><td>Bachelor of Science in Entrepreneurship</td></tr>
+                        <tr><td>BSMA</td><td>Bachelor of Science in Management Accounting</td></tr>
+                        <tr><td>BSIE</td><td>Bachelor of Science in Industrial Engineering</td></tr>
+                        <tr><td>BSCpe</td><td>Bachelor of Science in Computer Engineering</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+
+        <!-- REPORTS -->
+        <div id="reports" class="page" style="display:none;">
+
+            <div class="header">
+                <h1>Reports</h1>
+                <p>Student Information Reports</p>
+            </div>
+
+            <div class="section">
+                <h2>Student Summary</h2>
+                <br>
+                <p id="reportTotalStudents">Total Students: 0</p>
+                <p id="reportMaleStudents">Male Students: 0</p>
+                <p id="reportFemaleStudents">Female Students: 0</p>
+            </div>
+
+        </div>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="JS/Common.js"></script>
+    <script src="JS/Board.js"></script>
+
+</body>
+</html>
+
+
+
+
